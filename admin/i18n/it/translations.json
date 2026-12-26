@@ -12,5 +12,7 @@
   "Hesse": "Assia",
   "Rhineland-Palatinate and Saarland": "Renania-Palatinato e Saarland",
   "Baden-Württemberg": "Baden-Württemberg",
-  "Bavaria": "Baviera"
+  "Bavaria": "Baviera",
+  "Enable biowetter": "Attiva biometeo",
+  "Creates DWD biowetter states for zones A to K": "Crea gli stati biometeo DWD per le zone da A a K"
 }

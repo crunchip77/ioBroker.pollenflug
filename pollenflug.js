@@ -5,8 +5,13 @@
 /* jslint esversion: 6 */
 'use strict';
 
+const fs = require('node:fs');
+const path = require('node:path');
 const utils = require('@iobroker/adapter-core');
 const adapterName = require('./package.json').name.split('.').pop();
+const { BIOWETTER_URL, collectBiowetterEntries, parseBiowetterDate } = require('./lib/biowetter');
+const { regionDeviceName } = require('./lib/regionName');
+const { filterRegionManifest, regionIdsFromContent } = require('./lib/regionManifest');
 
 let systemLanguage;
 let adapter;
@@ -32,13 +37,6 @@ function startAdapter(options) {
             callback();
         }
     });
-
-    // *****************************************************************************************************
-    // Listen for sendTo messages
-    // *****************************************************************************************************
-    //adapter.on('message', async (msg) => {
-    //
-    //});
 
     // *****************************************************************************************************
     // is called when databases are connected and adapter received configuration.
@@ -234,7 +232,13 @@ async function deleteObjects(result) {
                     const entry = content[i];
                     const partregion_id = entry.partregion_id != -1 ? entry.partregion_id : entry.region_id;
                     const deviceid = `region#${partregion_id}`;
-                    if (deviceid === id || id === 'info' || id === 'images') {
+                    if (
+                        deviceid === id ||
+                        id === 'info' ||
+                        id === 'images' ||
+                        id === 'biowetter' ||
+                        id.startsWith('biowetter#')
+                    ) {
                         found = true;
                         break;
                     }
@@ -381,33 +385,47 @@ async function createObjects(result) {
     try {
         if (result) {
             const content = getPollenflugForRegion(result, adapter.config.region) || [];
-            const promise = [];
+            const devices = [];
+            const channels = [];
+            const states = [];
             for (const i in content) {
                 const entry = content[i];
                 const partregion_id = entry.partregion_id != -1 ? entry.partregion_id : entry.region_id;
-                const partregion_name =
-                    entry.partregion_id != -1 ? `${entry.region_name} - ${entry.partregion_name}` : entry.region_name;
+                const partregion_name = regionDeviceName(
+                    entry.region_name,
+                    entry.partregion_name,
+                    entry.partregion_id != -1,
+                );
                 const deviceid = `${adapter.namespace}.region#${partregion_id}`;
-                await adapter.setObjectNotExistsAsync(deviceid, {
-                    type: 'device',
-                    common: {
-                        name: partregion_name,
-                    },
-                });
-                const channelid = `${deviceid}.summary`;
-                await adapter.setObjectNotExistsAsync(channelid, {
-                    type: 'channel',
-                    common: {
-                        name: 'summary',
-                    },
-                });
+                devices.push(
+                    adapter.setObjectNotExistsAsync(deviceid, {
+                        type: 'device',
+                        common: {
+                            name: partregion_name,
+                        },
+                    }),
+                );
+                devices.push(
+                    adapter.extendObjectAsync(deviceid, {
+                        common: {
+                            name: partregion_name,
+                        },
+                    }),
+                );
+                channels.push(
+                    adapter.setObjectNotExistsAsync(`${deviceid}.summary`, {
+                        type: 'channel',
+                        common: {
+                            name: 'summary',
+                        },
+                    }),
+                );
                 // let days = ['today', 'tomorrow', 'dayafter_to'];
                 const days = ['today', 'tomorrow'];
                 for (const m in days) {
                     const day = days[m];
-                    let stateid = `${deviceid}.summary.json_index_${day}`;
-                    promise.push(
-                        await adapter.setObjectNotExistsAsync(stateid, {
+                    states.push(
+                        adapter.setObjectNotExistsAsync(`${deviceid}.summary.json_index_${day}`, {
                             type: 'state',
                             common: {
                                 name: `Summary ${day} (index)`,
@@ -420,7 +438,6 @@ async function createObjects(result) {
                         }),
                     );
                     /*
-          stateid = deviceid + '.summary.json_text_' + day;
           promise.push(await adapter.setObjectNotExistsAsync(stateid, {
             type: 'state',
             common: {
@@ -433,9 +450,8 @@ async function createObjects(result) {
             native: {}
           }));
           */
-                    stateid = `${deviceid}.summary.json_riskindex_${day}`;
-                    promise.push(
-                        await adapter.setObjectNotExistsAsync(stateid, {
+                    states.push(
+                        adapter.setObjectNotExistsAsync(`${deviceid}.summary.json_riskindex_${day}`, {
                             type: 'state',
                             common: {
                                 name: `Summary ${day} (riskindex)`,
@@ -447,17 +463,18 @@ async function createObjects(result) {
                             native: {},
                         }),
                     );
-                    const channelid = `${deviceid}.riskindex_${days[m]}`;
-                    await adapter.setObjectNotExistsAsync(channelid, {
-                        type: 'channel',
-                        common: {
-                            name: 'riskindex',
-                        },
-                    });
+                    const riskChannel = `${deviceid}.riskindex_${days[m]}`;
+                    channels.push(
+                        adapter.setObjectNotExistsAsync(riskChannel, {
+                            type: 'channel',
+                            common: {
+                                name: 'riskindex',
+                            },
+                        }),
+                    );
                     for (let l = 0; l <= 6; l++) {
-                        const stateid = `${channelid}.riskindex_${l}`;
-                        promise.push(
-                            await adapter.setObjectNotExistsAsync(stateid, {
+                        states.push(
+                            adapter.setObjectNotExistsAsync(`${riskChannel}.riskindex_${l}`, {
                                 type: 'state',
                                 common: {
                                     name: `Riskindex ${l}`,
@@ -474,20 +491,20 @@ async function createObjects(result) {
                 for (const j in entry.Pollen) {
                     const pollen = entry.Pollen[j];
                     const channelid = `${deviceid}.${j}`;
-                    await adapter.setObjectNotExistsAsync(channelid, {
-                        type: 'channel',
-                        common: {
-                            name: j,
-                        },
-                    });
+                    channels.push(
+                        adapter.setObjectNotExistsAsync(channelid, {
+                            type: 'channel',
+                            common: {
+                                name: j,
+                            },
+                        }),
+                    );
                     for (const k in pollen) {
                         if (k === 'dayafter_to') {
                             continue;
                         }
-                        //const riskindex = pollen[k];
-                        let stateid = `${channelid}.index_${k}`;
-                        promise.push(
-                            await adapter.setObjectNotExistsAsync(stateid, {
+                        states.push(
+                            adapter.setObjectNotExistsAsync(`${channelid}.index_${k}`, {
                                 type: 'state',
                                 common: {
                                     name: k,
@@ -499,9 +516,8 @@ async function createObjects(result) {
                                 native: {},
                             }),
                         );
-                        stateid = `${channelid}.text_${k}`;
-                        promise.push(
-                            await adapter.setObjectNotExistsAsync(stateid, {
+                        states.push(
+                            adapter.setObjectNotExistsAsync(`${channelid}.text_${k}`, {
                                 type: 'state',
                                 common: {
                                     name: k,
@@ -516,7 +532,9 @@ async function createObjects(result) {
                     }
                 }
             }
-            await Promise.all(promise);
+            await Promise.all(devices);
+            await Promise.all(channels);
+            await Promise.all(states);
         }
     } catch (error) {
         adapter.log.error(`Error creating Objects ${error}`);
@@ -662,6 +680,129 @@ function getPollenflugForRegion(data, region) {
     return dataregion;
 }
 
+/**
+ * @returns {boolean} True unless biowetter was switched off
+ */
+function isBiowetterEnabled() {
+    return adapter.config.enableBiowetter !== false;
+}
+
+/**
+ * Publish the pollen region list that this instance actually loaded.
+ *
+ * @param {object} result DWD pollen payload
+ */
+async function publishRegionManifest(result) {
+    try {
+        const content = getPollenflugForRegion(result, adapter.config.region) || [];
+        const regionIds = regionIdsFromContent(content);
+        if (!regionIds.length) {
+            return;
+        }
+        const source = path.join(__dirname, 'admin', 'webcomponents', 'pollenflug-overview.json');
+        const manifest = JSON.parse(fs.readFileSync(source, 'utf8'));
+        const filtered = filterRegionManifest(manifest, regionIds);
+        const meta = `${adapter.namespace.split('.')[0]}.admin`;
+        await adapter.writeFileAsync(meta, 'webcomponents/pollenflug-overview.json', JSON.stringify(filtered, null, 4));
+    } catch (error) {
+        adapter.log.warn(`Could not update the region list (${error})`);
+    }
+}
+
+/**
+ * @returns {Promise<{ next_update?: string, last_update?: string, zone?: object[] } | null>} DWD payload
+ */
+async function biowetterRequest() {
+    try {
+        adapter.log.info('Requesting DWD biowetter information now.');
+        const response = await fetch(BIOWETTER_URL, { signal: AbortSignal.timeout(5000) });
+        if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+        }
+        return /** @type {{ next_update?: string, last_update?: string, zone?: object[] }} */ (await response.json());
+    } catch (error) {
+        adapter.log.error(`Error requesting URL ${BIOWETTER_URL} (${error})`);
+        return null;
+    }
+}
+
+/**
+ * @param {object} result DWD biowetter payload
+ */
+async function writeBiowetter(result) {
+    const entries = collectBiowetterEntries(result);
+    const devices = entries.filter(entry => entry.kind === 'device');
+    const channels = entries.filter(entry => entry.kind === 'channel');
+    const states = entries.filter(entry => entry.kind !== 'device' && entry.kind !== 'channel');
+    await Promise.all(
+        devices.map(entry =>
+            adapter.extendObjectAsync(entry.id, {
+                type: 'device',
+                common: { name: entry.name },
+            }),
+        ),
+    );
+    await Promise.all(
+        channels.map(entry =>
+            adapter.extendObjectAsync(entry.id, {
+                type: 'channel',
+                common: { name: entry.name },
+            }),
+        ),
+    );
+    await Promise.all(
+        states.map(async entry => {
+            await adapter.extendObjectAsync(entry.id, {
+                type: 'state',
+                common: {
+                    name: entry.name,
+                    type: entry.kind === 'number' ? 'number' : 'string',
+                    role: entry.kind === 'number' ? 'value' : entry.id.endsWith('.date') ? 'date' : 'text',
+                    read: true,
+                    write: false,
+                },
+            });
+            if (entry.value !== undefined) {
+                await adapter.setStateAsync(entry.id, { val: entry.value, ack: true });
+            }
+        }),
+    );
+}
+
+/**
+ * Remove biowetter devices when the feature is switched off.
+ */
+async function deleteBiowetterObjects() {
+    const devices = await adapter.getDevicesAsync();
+    for (const device of devices) {
+        const id = device._id.split('.').pop() || '';
+        if (id === 'biowetter' || id.startsWith('biowetter#')) {
+            await deleteDeviceRecursiveAsync(id);
+        }
+    }
+}
+
+/**
+ * @returns {Promise<Date | null>} Next DWD biowetter update
+ */
+async function updateBiowetter() {
+    if (!isBiowetterEnabled()) {
+        await deleteBiowetterObjects();
+        return null;
+    }
+    const result = await biowetterRequest();
+    if (!result) {
+        return null;
+    }
+    try {
+        await writeBiowetter(result);
+        return parseBiowetterDate(result.next_update);
+    } catch (error) {
+        adapter.log.error(`Error updating biowetter (${error})`);
+        return parseBiowetterDate(result.next_update);
+    }
+}
+
 async function pollenflugRequest() {
     let result;
     const url = adapter.config.url || 'https://opendata.dwd.de/climate_environment/health/alerts/s31fg.json';
@@ -678,6 +819,18 @@ async function pollenflugRequest() {
     return result;
 }
 
+/**
+ * @param {Date | null} first First candidate
+ * @param {Date | null} second Second candidate
+ * @returns {Date | null} Earlier valid date
+ */
+function earlierDate(first, second) {
+    if (first && second) {
+        return first.getTime() <= second.getTime() ? first : second;
+    }
+    return first || second;
+}
+
 async function polling(result) {
     if (!result) {
         result = await pollenflugRequest();
@@ -685,16 +838,20 @@ async function polling(result) {
     let polltime = 10 * 60 * 1000; //10 minutes
     if (result) {
         await setStates(result);
-        const now = new Date();
-        const next_update = getDate(result.next_update);
-        if (next_update) {
-            polltime = next_update.getTime() - now.getTime() + 1 * 60 * 1000; // + Offset of 1 Minute
-            if (polltime < 0 || polltime >= 2147483647) {
-                polltime = 5 * 60 * 1000; // 10 minutes
-                adapter.log.info(`Next DWD pollen request starts in ${polltime / (60 * 1000)} minutes.`);
-            } else {
-                adapter.log.info(`Next DWD pollen request starts on ${next_update.toString()}`);
-            }
+    } else {
+        adapter.log.error('Error reading pollen risk index.');
+    }
+    const biowetterNext = await updateBiowetter();
+    const now = new Date();
+    const pollenNext = result && result.next_update ? getDate(result.next_update) || null : null;
+    const next_update = earlierDate(pollenNext, biowetterNext || null);
+    if (next_update) {
+        polltime = next_update.getTime() - now.getTime() + 1 * 60 * 1000; // + Offset of 1 Minute
+        if (polltime < 0 || polltime >= 2147483647) {
+            polltime = 5 * 60 * 1000; // 10 minutes
+            adapter.log.info(`Next DWD request starts in ${polltime / (60 * 1000)} minutes.`);
+        } else {
+            adapter.log.info(`Next DWD request starts on ${next_update.toString()}`);
         }
     }
     adapter.clearTimeout(pollTimer);
@@ -712,9 +869,11 @@ async function main() {
         await deleteObjects(result); // delete old objects
         await createInfoObjects();
         await createObjects(result); // create object. once at start of adapter
+        await publishRegionManifest(result);
         await createImageObjects(result);
         await polling(result); // periodical polling of states (once the day)
     } else {
+        await updateBiowetter();
         adapter.log.error('Error reading pollen risk index.');
         adapter.clearTimeout(retryTimer);
         retryTimer = adapter.setTimeout(

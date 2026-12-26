@@ -1,0 +1,53 @@
+{
+    "$schema": "https://raw.githubusercontent.com/ioBroker/web-components/main/schemas/manifest.json",
+    "manifestVersion": 1,
+    "tag": "iob-biowetter-overview",
+    "name": { "en": "Biowetter overview", "de": "Biowetterübersicht" },
+    "description": {
+        "en": "DWD biowetter hazard indices of one zone",
+        "de": "DWD-Gefahrenindizes Biowetter einer Zone"
+    },
+    "module": "biowetter-overview.js",
+    "size": { "width": 380, "height": 420, "autoHeight": true },
+    "settings": {
+        "type": "panel",
+        "items": {
+            "instance": {
+                "type": "instance",
+                "adapter": "pollenflug",
+                "label": { "en": "Instance", "de": "Instanz" },
+                "default": "pollenflug.0"
+            },
+            "zone": {
+                "type": "select",
+                "label": { "en": "Zone", "de": "Zone" },
+                "default": "K",
+                "options": [
+                    { "value": "A", "label": { "en": "A - Schleswig-Holstein, Hamburg, northern Lower Saxony, Bremen", "de": "A - Schleswig-Holstein, Hamburg, nördl. Niedersachsen, Bremen" } },
+                    { "value": "B", "label": { "en": "B - Mecklenburg-Vorpommern", "de": "B - Mecklenburg-Vorpommern" } },
+                    { "value": "C", "label": { "en": "C - Southwestern Lower Saxony, North Rhine-Westphalia", "de": "C - Südwestliches Niedersachsen, Nordrhein-Westfalen" } },
+                    { "value": "D", "label": { "en": "D - Eastern and southern Lower Saxony", "de": "D - Östliches und südliches Niedersachsen" } },
+                    { "value": "E", "label": { "en": "E - Berlin, Brandenburg and northern Saxony-Anhalt", "de": "E - Berlin, Brandenburg und im nördlichen Sachsen-Anhalt" } },
+                    { "value": "F", "label": { "en": "F - Hesse, Rhineland-Palatinate, Saarland", "de": "F - Hessen, Rheinland-Pfalz, Saarland" } },
+                    { "value": "G", "label": { "en": "G - Southern Saxony-Anhalt, Thuringia, Saxony", "de": "G - südl. Sachsen-Anhalt, Thüringen, Sachsen" } },
+                    { "value": "H", "label": { "en": "H - Baden", "de": "H - Baden" } },
+                    { "value": "I", "label": { "en": "I - Württemberg, Franconia without eastern Upper Franconia", "de": "I - Württemberg, Franken ohne östl. Oberfranken" } },
+                    { "value": "J", "label": { "en": "J - Lower Bavaria, Upper Palatinate, eastern Upper Franconia", "de": "J - Niederbayern, Oberpfalz, östl. Oberfranken" } },
+                    { "value": "K", "label": { "en": "K - Swabia, Upper Bavaria", "de": "K - Schwaben, Oberbayern" } }
+                ]
+            },
+            "period": {
+                "type": "select",
+                "label": { "en": "Period", "de": "Zeitraum" },
+                "default": "today_afternoon",
+                "options": [
+                    { "value": "today_afternoon", "label": { "en": "Today afternoon", "de": "Heute Nachmittag" } },
+                    { "value": "tomorrow_morning", "label": { "en": "Tomorrow morning", "de": "Morgen Vormittag" } },
+                    { "value": "tomorrow_afternoon", "label": { "en": "Tomorrow afternoon", "de": "Morgen Nachmittag" } },
+                    { "value": "dayafter_to_morning", "label": { "en": "Day after tomorrow morning", "de": "Übermorgen Vormittag" } },
+                    { "value": "dayafter_to_afternoon", "label": { "en": "Day after tomorrow afternoon", "de": "Übermorgen Nachmittag" } }
+                ]
+            }
+        }
+    }
+}

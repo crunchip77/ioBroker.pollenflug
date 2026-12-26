@@ -5,11 +5,15 @@
     "_logo": {
       "type": "staticImage",
       "src": "pollenflug.png",
+      "style": {
+        "maxWidth": 160,
+        "maxHeight": 160
+      },
       "xs": 12,
-      "sm": 6,
-      "md": 4,
-      "lg": 4,
-      "xl": 4
+      "sm": 4,
+      "md": 3,
+      "lg": 2,
+      "xl": 2
     },
     "region": {
       "type": "select",
@@ -36,6 +40,18 @@
         { "value": "110", "label": "Baden-Württemberg" },
         { "value": "120", "label": "Bavaria" }
       ]
+    },
+    "enableBiowetter": {
+      "type": "checkbox",
+      "label": "Enable biowetter",
+      "help": "Creates DWD biowetter states for zones A to K",
+      "default": true,
+      "newLine": true,
+      "xs": 12,
+      "sm": 12,
+      "md": 6,
+      "lg": 4,
+      "xl": 4
     },
     "url": {
       "type": "text",

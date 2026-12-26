@@ -12,5 +12,7 @@
   "Hesse": "Hessen",
   "Rhineland-Palatinate and Saarland": "Rijnland-Palts en Saarland",
   "Baden-Württemberg": "Baden-Württemberg",
-  "Bavaria": "Beieren"
+  "Bavaria": "Beieren",
+  "Enable biowetter": "Bioweer inschakelen",
+  "Creates DWD biowetter states for zones A to K": "Maakt DWD-bioweertoestanden aan voor zones A tot K"
 }

@@ -91,6 +91,51 @@ URL addess of the pollen images from DWD
 
 ![ioBroker4](https://www.dwd.de/DWD/warnungen/medizin/pollen/pollen_1_0.png)
 
+## Biowetter
+The adapter can also read the official DWD biowetter forecast from
+`https://opendata.dwd.de/climate_environment/health/alerts/biowetter.json`.
+This is enabled by default and can be switched off in the adapter configuration.
+Switching it off removes the biowetter objects.
+
+DWD publishes eleven zones, independent of the pollen region:
+
+* A Schleswig-Holstein, Hamburg, northern Lower Saxony, Bremen
+* B Mecklenburg-Vorpommern
+* C Southwestern Lower Saxony, North Rhine-Westphalia
+* D Eastern and southern Lower Saxony
+* E Berlin, Brandenburg and northern Saxony-Anhalt
+* F Hesse, Rhineland-Palatinate, Saarland
+* G Southern Saxony-Anhalt, Thuringia, Saxony
+* H Baden
+* I Württemberg, Franconia without eastern Upper Franconia
+* J Lower Bavaria, Upper Palatinate, eastern Upper Franconia
+* K Swabia, Upper Bavaria
+
+Each zone has five periods: `today_afternoon`, `tomorrow_morning`, `tomorrow_afternoon`,
+`dayafter_to_morning` and `dayafter_to_afternoon`.
+
+Object tree:
+
+* `pollenflug.0.biowetter.last_update` and `next_update`
+* `pollenflug.0.biowetter#K.today_afternoon.asthma` DWD text
+* `pollenflug.0.biowetter#K.today_afternoon.asthma_index` 0 none or positive, 1 low, 2 moderate, 3 high, -1 unknown
+* `pollenflug.0.biowetter#K.today_afternoon.general_sleep_quality` sub-effect text
+* `pollenflug.0.biowetter#K.today_afternoon.recommendation_general` DWD recommendation
+
+The same adapter provides two web components for AURA, vis, vis-2 and other hosts:
+`iob-pollenflug-overview` and `iob-biowetter-overview`.
+The biowetter overview shows the seven main effects and every recommendation that is not `keine`.
+Sub-effects stay available as states.
+In vis and vis-2 the widget box keeps a fixed height; the biowetter card only covers its content (`:host` is transparent).
+Use about 420 px widget height when up to four recommendations can appear, keep the widget background transparent, or shrink the height manually when fewer recommendations are shown.
+AURA can fit the widget height to the content (`size.autoHeight` in the manifest). The components then use their natural height and hide the inner title, because AURA already draws the widget title.
+The region and zone lists are static `select` fields, because vis 1.6.2 renders `selectSendTo` and `autocompleteSendTo` as a text field.
+After start, the adapter narrows the pollen region list to the regions this instance loaded.
+If the adapter loads only one federal state, a missing region or zone shows a hint.
+Details: [docs/en/biowetter.md](docs/en/biowetter.md), [docs/de/biowetter.md](docs/de/biowetter.md).
+
+Copyright of used biowetter data: © Deutscher Wetterdienst (Quelle: Deutscher Wetterdienst)
+
 ## Example
 If new data from DWD arrived (the today date will change), the script will show the 
 pollen risk index for Hasel and Erle. 
@@ -111,6 +156,7 @@ This adapter would not have been possible without the great work of schmupu (htt
 ## Changelog
 
 ### **WORK IN PROGRESS**
+- (crunchip77) Added DWD biowetter states, numeric indexes, recommendations and overview web components for AURA, vis and vis-2
 - (crunchip77) Added tsconfig for Node.js 22 type checking
 - (crunchip77) Removed unused dependencies node-schedule, xml2js and xmlbuilder
 

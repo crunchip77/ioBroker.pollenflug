@@ -12,5 +12,7 @@
   "Hesse": "Гессен",
   "Rhineland-Palatinate and Saarland": "Рейнланд-Пфальц и Саар",
   "Baden-Württemberg": "Баден-Вюртемберг",
-  "Bavaria": "Бавария"
+  "Bavaria": "Бавария",
+  "Enable biowetter": "Включить биопогоду",
+  "Creates DWD biowetter states for zones A to K": "Создаёт состояния биопогоды DWD для зон A–K"
 }

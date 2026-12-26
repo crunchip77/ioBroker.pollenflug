@@ -150,6 +150,32 @@
     "adminUI": {
       "config": "json"
     },
+    "webComponents": [
+      {
+        "manifest": "webcomponents/pollenflug-overview.json",
+        "tag": "iob-pollenflug-overview",
+        "name": {
+          "en": "Pollen overview",
+          "de": "Pollenübersicht"
+        },
+        "size": {
+          "width": 380,
+          "height": 316
+        }
+      },
+      {
+        "manifest": "webcomponents/biowetter-overview.json",
+        "tag": "iob-biowetter-overview",
+        "name": {
+          "en": "Biowetter overview",
+          "de": "Biowetterübersicht"
+        },
+        "size": {
+          "width": 380,
+          "height": 420
+        }
+      }
+    ],
     "dependencies": [
       {
         "js-controller": ">=6.0.11"
@@ -163,6 +189,7 @@
   },
   "native": {
     "region": "*",
+    "enableBiowetter": true,
     "url": "https://opendata.dwd.de/climate_environment/health/alerts/s31fg.json"
   },
   "objects": [],
