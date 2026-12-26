@@ -157,8 +157,6 @@ This adapter would not have been possible without the great work of schmupu (htt
 
 ### **WORK IN PROGRESS**
 - (crunchip77) Added DWD biowetter states, numeric indexes, recommendations and overview web components for AURA, vis and vis-2
-- (crunchip77) Added tsconfig for Node.js 22 type checking
-- (crunchip77) Removed unused dependencies node-schedule, xml2js and xmlbuilder
 
 ### 2.1.1 (2026-12-24)
 - (crunchip77) Removed obsolete sentry_enable setting from admin configuration
