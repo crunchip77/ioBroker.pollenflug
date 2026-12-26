@@ -5,16 +5,16 @@
     "news": {
       "2.2.0": {
         "en": "Added DWD biowetter states, numeric indexes, recommendations and overview web components for AURA, vis and vis-2",
-        "de": "DWD-Biowetterdaten, Indizes, Empfehlungen und Übersichtswebkomponenten für AURA, VIS und VIS-2 hinzugefügt",
-        "ru": "Добавлены состояния биоувлажнителя DWD, числовые индексы, рекомендации и обзорные веб-компоненты для AURA, vis и vis-2",
-        "pt": "Adição de estados de bioágua DWD, índices numéricos, recomendações e componentes web para AURA, vis e vis-2",
-        "nl": "DWD-biowetterstaten, numerieke indexen, aanbevelingen en overzichtswebcomponenten toegevoegd voor AURA, VIS en vis-2",
-        "fr": "Ajout des états biohumides DWD, des index numériques, des recommandations et un aperçu des composants Web pour AURA, vis et vis-2",
-        "it": "Aggiunti stati DWD biowetter, indici numerici, consigli e panoramica dei componenti web per AURA, vis e vis-2",
-        "es": "Añadió los estados biohumectantes DWD, índices numéricos, recomendaciones y componentes web generales para AURA, vis y vis-2",
-        "pl": "Dodano stany biowetter DWD, indeksy numeryczne, rekomendacje i przegląd komponentów internetowych dla AURA, vis i vis-2",
-        "uk": "Додані стани біозволоження DWD, числові індекси, рекомендації та оглядові веб-компоненти для AURA, vis та vis-2",
-        "zh-cn": "为 AURA、vis 和 vis-2 添加了 DWD biowetter 状态、数字索引、建议和概述 Web 组件"
+        "de": "DWD-Biowetter-Datenpunkte, numerische Indizes, Empfehlungen und Übersicht-Webkomponenten für AURA, vis und vis-2 hinzugefügt",
+        "ru": "Добавлены состояния биопогоды DWD, числовые индексы, рекомендации и обзорные веб-компоненты для AURA, vis и vis-2",
+        "pt": "Adicionados estados de biometeorologia do DWD, índices numéricos, recomendações e componentes web de visão geral para AURA, vis e vis-2",
+        "nl": "DWD-bioweerstatussen, numerieke indexen, aanbevelingen en overzichtswebcomponenten toegevoegd voor AURA, vis en vis-2",
+        "fr": "Ajout des états biométéo DWD, des index numériques, des recommandations et des composants web d'aperçu pour AURA, vis et vis-2",
+        "it": "Aggiunti stati biometeo DWD, indici numerici, raccomandazioni e componenti web di panoramica per AURA, vis e vis-2",
+        "es": "Añadidos estados de biometeorología del DWD, índices numéricos, recomendaciones y componentes web de resumen para AURA, vis y vis-2",
+        "pl": "Dodano stany biometeo DWD, indeksy liczbowe, zalecenia i komponenty web z przeglądem dla AURA, vis i vis-2",
+        "uk": "Додано стани біопогоди DWD, числові індекси, рекомендації та оглядові вебкомпоненти для AURA, vis і vis-2",
+        "zh-cn": "已添加 DWD 生物气象状态、数值指数、建议以及适用于 AURA、vis 和 vis-2 的概览 Web 组件"
       },
       "2.1.1": {
         "en": "Removed obsolete sentry_enable setting from admin configuration\nRemoved unused lib/tools.js leftover from the old translation helper\nReplaced Travis and AppVeyor badges with the GitHub Actions badge\nRemoved unused pollInterval setting; updates follow the DWD next_update time",

@@ -154,6 +154,9 @@ on({id: "pollenflug.0.info.today"/*Today*/, change: "ne"}, (obj) => {
 This adapter would not have been possible without the great work of schmupu (https://github.com/schmupu), who created V1.x.x of this adapter.
 
 ## Changelog
+
+### **WORK IN PROGRESS**
+
 ### 2.2.0 (2026-12-26)
 - (crunchip77) Added DWD biowetter states, numeric indexes, recommendations and overview web components for AURA, vis and vis-2
 
