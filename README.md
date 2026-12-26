@@ -154,8 +154,7 @@ on({id: "pollenflug.0.info.today"/*Today*/, change: "ne"}, (obj) => {
 This adapter would not have been possible without the great work of schmupu (https://github.com/schmupu), who created V1.x.x of this adapter.
 
 ## Changelog
-
-### **WORK IN PROGRESS**
+### 2.2.0 (2026-12-26)
 - (crunchip77) Added DWD biowetter states, numeric indexes, recommendations and overview web components for AURA, vis and vis-2
 
 ### 2.1.1 (2026-12-24)
@@ -176,9 +175,6 @@ This adapter would not have been possible without the great work of schmupu (htt
 
 ### 1.0.6 (03.05.2019)
 * (Stübi) User can enable/disable sentry logging
-
-### 1.0.5 (29.04.2019)
-* (Stübi) Add Sentry to adapter
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 

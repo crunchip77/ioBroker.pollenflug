@@ -1,4 +1,8 @@
 # Older changes
+## 1.0.5 (29.04.2019)
+* (Stübi) Add Sentry to adapter
+
+
 ## 1.0.4 (19.10.2019)
 * (Stübi) Bugfixing
 

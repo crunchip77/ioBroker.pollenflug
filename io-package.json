@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "pollenflug",
-    "version": "2.1.1",
+    "version": "2.2.0",
     "news": {
+      "2.2.0": {
+        "en": "Added DWD biowetter states, numeric indexes, recommendations and overview web components for AURA, vis and vis-2",
+        "de": "DWD-Biowetterdaten, Indizes, Empfehlungen und Übersichtswebkomponenten für AURA, VIS und VIS-2 hinzugefügt",
+        "ru": "Добавлены состояния биоувлажнителя DWD, числовые индексы, рекомендации и обзорные веб-компоненты для AURA, vis и vis-2",
+        "pt": "Adição de estados de bioágua DWD, índices numéricos, recomendações e componentes web para AURA, vis e vis-2",
+        "nl": "DWD-biowetterstaten, numerieke indexen, aanbevelingen en overzichtswebcomponenten toegevoegd voor AURA, VIS en vis-2",
+        "fr": "Ajout des états biohumides DWD, des index numériques, des recommandations et un aperçu des composants Web pour AURA, vis et vis-2",
+        "it": "Aggiunti stati DWD biowetter, indici numerici, consigli e panoramica dei componenti web per AURA, vis e vis-2",
+        "es": "Añadió los estados biohumectantes DWD, índices numéricos, recomendaciones y componentes web generales para AURA, vis y vis-2",
+        "pl": "Dodano stany biowetter DWD, indeksy numeryczne, rekomendacje i przegląd komponentów internetowych dla AURA, vis i vis-2",
+        "uk": "Додані стани біозволоження DWD, числові індекси, рекомендації та оглядові веб-компоненти для AURA, vis та vis-2",
+        "zh-cn": "为 AURA、vis 和 vis-2 添加了 DWD biowetter 状态、数字索引、建议和概述 Web 组件"
+      },
       "2.1.1": {
         "en": "Removed obsolete sentry_enable setting from admin configuration\nRemoved unused lib/tools.js leftover from the old translation helper\nReplaced Travis and AppVeyor badges with the GitHub Actions badge\nRemoved unused pollInterval setting; updates follow the DWD next_update time",
         "de": "Veraltete Einstellung sentry_enable aus der Admin-Konfiguration entfernt\nUnbenutzte Datei lib/tools.js aus der alten Übersetzungshilfe entfernt\nTravis- und AppVeyor-Badges durch das GitHub-Actions-Badge ersetzt\nUnbenutzte Einstellung pollInterval entfernt; Updates folgen der DWD-Zeit next_update",
@@ -80,19 +93,6 @@
         "pl": "Naprawa błędów",
         "zh-cn": "错误修正",
         "uk": "Виправлення помилок"
-      },
-      "1.0.3": {
-        "en": "Bugfixing, changing logo size",
-        "de": "Bugfixing, Logogröße ändern",
-        "ru": "Исправление ошибок, изменение размера логотипа",
-        "pt": "Correção de bugs, alterando o tamanho do logotipo",
-        "nl": "Bugfixing, wijziging van de grootte van het logo",
-        "fr": "Correction de bugs, modification de la taille du logo",
-        "it": "Bugfixing, modifica delle dimensioni del logo",
-        "es": "Corrección de errores, cambio de tamaño del logotipo",
-        "pl": "Poprawianie błędów, zmiana rozmiaru logo",
-        "zh-cn": "修正错误，更改徽标大小",
-        "uk": "Виправлення помилок, зміна розміру логотипу"
       }
     },
     "titleLang": {
