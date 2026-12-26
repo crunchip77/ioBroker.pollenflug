@@ -12,5 +12,7 @@
   "Hesse": "Hessen",
   "Rhineland-Palatinate and Saarland": "Rheinland-Pfalz und Saarland",
   "Baden-Württemberg": "Baden-Württemberg",
-  "Bavaria": "Bayern"
+  "Bavaria": "Bayern",
+  "Enable biowetter": "Biowetter aktivieren",
+  "Creates DWD biowetter states for zones A to K": "Legt DWD-Biowetter-Datenpunkte für die Zonen A bis K an"
 }

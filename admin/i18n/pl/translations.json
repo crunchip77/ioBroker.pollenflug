@@ -12,5 +12,7 @@
   "Hesse": "Hesja",
   "Rhineland-Palatinate and Saarland": "Nadrenia-Palatynat i Saara",
   "Baden-Württemberg": "Badenia-Wirtembergia",
-  "Bavaria": "Bawaria"
+  "Bavaria": "Bawaria",
+  "Enable biowetter": "Włącz biometeo",
+  "Creates DWD biowetter states for zones A to K": "Tworzy stany biometeo DWD dla stref A do K"
 }

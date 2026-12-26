@@ -12,5 +12,7 @@
   "Hesse": "黑森",
   "Rhineland-Palatinate and Saarland": "莱茵兰-普法尔茨和萨尔",
   "Baden-Württemberg": "巴登-符腾堡",
-  "Bavaria": "巴伐利亚"
+  "Bavaria": "巴伐利亚",
+  "Enable biowetter": "启用生物天气",
+  "Creates DWD biowetter states for zones A to K": "为区域 A 到 K 创建 DWD 生物天气状态"
 }

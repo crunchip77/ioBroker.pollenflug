@@ -1,0 +1,66 @@
+{
+    "$schema": "https://raw.githubusercontent.com/ioBroker/web-components/main/schemas/manifest.json",
+    "manifestVersion": 1,
+    "tag": "iob-pollenflug-overview",
+    "name": { "en": "Pollen overview", "de": "Pollenübersicht" },
+    "description": {
+        "en": "Pollen risk index of one region for today or tomorrow",
+        "de": "Pollenrisikoindex einer Region für heute oder morgen"
+    },
+    "module": "pollenflug-overview.js",
+    "size": { "width": 380, "height": 316, "autoHeight": true },
+    "settings": {
+        "type": "panel",
+        "items": {
+            "instance": {
+                "type": "instance",
+                "adapter": "pollenflug",
+                "label": { "en": "Instance", "de": "Instanz" },
+                "default": "pollenflug.0"
+            },
+            "region": {
+                "type": "select",
+                "label": { "en": "Region", "de": "Region" },
+                "default": "121",
+                "options": [
+                    { "value": "11", "label": { "en": "Schleswig-Holstein and Hamburg - Islands and marshes", "de": "Schleswig-Holstein und Hamburg - Inseln und Marschen" } },
+                    { "value": "12", "label": { "en": "Schleswig-Holstein and Hamburg - Geest", "de": "Schleswig-Holstein und Hamburg - Geest" } },
+                    { "value": "20", "label": { "en": "Mecklenburg-Vorpommern", "de": "Mecklenburg-Vorpommern" } },
+                    { "value": "31", "label": { "en": "Lower Saxony and Bremen - Western Lower Saxony/Bremen", "de": "Niedersachsen und Bremen - Westl. Niedersachsen/Bremen" } },
+                    { "value": "32", "label": { "en": "Lower Saxony and Bremen - Eastern Lower Saxony", "de": "Niedersachsen und Bremen - Östl. Niedersachsen" } },
+                    { "value": "41", "label": { "en": "North Rhine-Westphalia - Rhine-Westphalian lowlands", "de": "Nordrhein-Westfalen - Rhein.-Westfäl. Tiefland" } },
+                    { "value": "42", "label": { "en": "North Rhine-Westphalia - East Westphalia", "de": "Nordrhein-Westfalen - Ostwestfalen" } },
+                    { "value": "43", "label": { "en": "North Rhine-Westphalia - Low mountain range NRW", "de": "Nordrhein-Westfalen - Mittelgebirge NRW" } },
+                    { "value": "50", "label": { "en": "Brandenburg and Berlin", "de": "Brandenburg und Berlin" } },
+                    { "value": "61", "label": { "en": "Saxony-Anhalt - Lowlands", "de": "Sachsen-Anhalt - Tiefland Sachsen-Anhalt" } },
+                    { "value": "62", "label": { "en": "Saxony-Anhalt - Harz", "de": "Sachsen-Anhalt - Harz" } },
+                    { "value": "71", "label": { "en": "Thuringia - Lowlands", "de": "Thüringen - Tiefland Thüringen" } },
+                    { "value": "72", "label": { "en": "Thuringia - Low mountain range", "de": "Thüringen - Mittelgebirge Thüringen" } },
+                    { "value": "81", "label": { "en": "Saxony - Lowlands", "de": "Sachsen - Tiefland Sachsen" } },
+                    { "value": "82", "label": { "en": "Saxony - Low mountain range", "de": "Sachsen - Mittelgebirge Sachsen" } },
+                    { "value": "91", "label": { "en": "Hesse - North Hesse and low mountain range", "de": "Hessen - Nordhessen und hess. Mittelgebirge" } },
+                    { "value": "92", "label": { "en": "Hesse - Rhine-Main", "de": "Hessen - Rhein-Main" } },
+                    { "value": "101", "label": { "en": "Rhineland-Palatinate and Saarland - Rhine, Palatinate, Nahe and Moselle", "de": "Rheinland-Pfalz und Saarland - Rhein, Pfalz, Nahe und Mosel" } },
+                    { "value": "102", "label": { "en": "Rhineland-Palatinate and Saarland - Low mountain range", "de": "Rheinland-Pfalz und Saarland - Mittelgebirgsbereich Rheinland-Pfalz" } },
+                    { "value": "103", "label": { "en": "Rhineland-Palatinate and Saarland - Saarland", "de": "Rheinland-Pfalz und Saarland - Saarland" } },
+                    { "value": "111", "label": { "en": "Baden-Württemberg - Upper Rhine and lower Neckar valley", "de": "Baden-Württemberg - Oberrhein und unteres Neckartal" } },
+                    { "value": "112", "label": { "en": "Baden-Württemberg - Hohenlohe/middle Neckar/Upper Swabia", "de": "Baden-Württemberg - Hohenlohe/mittlerer Neckar/Oberschwaben" } },
+                    { "value": "113", "label": { "en": "Baden-Württemberg - Low mountain range", "de": "Baden-Württemberg - Mittelgebirge Baden-Württemberg" } },
+                    { "value": "121", "label": { "en": "Bavaria - Allgäu/Upper Bavaria/Bavarian Forest", "de": "Bayern - Allgäu/Oberbayern/Bay. Wald" } },
+                    { "value": "122", "label": { "en": "Bavaria - Danube lowlands", "de": "Bayern - Donauniederungen" } },
+                    { "value": "123", "label": { "en": "Bavaria - North of the Danube", "de": "Bayern - Bayern nördl. der Donau, o. Bayr. Wald, o. Mainfranken" } },
+                    { "value": "124", "label": { "en": "Bavaria - Main Franconia", "de": "Bayern - Mainfranken" } }
+                ]
+            },
+            "day": {
+                "type": "select",
+                "label": { "en": "Day", "de": "Tag" },
+                "default": "today",
+                "options": [
+                    { "value": "today", "label": { "en": "Today", "de": "Heute" } },
+                    { "value": "tomorrow", "label": { "en": "Tomorrow", "de": "Morgen" } }
+                ]
+            }
+        }
+    }
+}

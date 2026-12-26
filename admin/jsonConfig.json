@@ -37,6 +37,18 @@
         { "value": "120", "label": "Bavaria" }
       ]
     },
+    "enableBiowetter": {
+      "type": "checkbox",
+      "label": "Enable biowetter",
+      "help": "Creates DWD biowetter states for zones A to K",
+      "default": true,
+      "newLine": true,
+      "xs": 12,
+      "sm": 12,
+      "md": 6,
+      "lg": 4,
+      "xl": 4
+    },
     "url": {
       "type": "text",
       "hidden": true,
